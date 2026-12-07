@@ -1,0 +1,1 @@
+"""Endpoints version 1."""

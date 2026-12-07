@@ -1,0 +1,31 @@
+/** Miroir côté UI des permissions backend (contrôle définitif toujours côté serveur). */
+export const PERMISSIONS = {
+  PROFILE_READ: "profile:read",
+  PROFILE_WRITE: "profile:write",
+  PASSWORD_CHANGE: "password:change",
+  CV_READ: "cv:read",
+  CV_WRITE: "cv:write",
+  APPLICATION_CREATE: "applications:create",
+  APPLICATION_READ_OWN: "applications:read:own",
+  SAVED_JOBS_WRITE: "saved_jobs:write",
+  JOBS_READ: "jobs:read",
+  JOBS_WRITE: "jobs:write",
+  JOBS_PUBLISH: "jobs:publish",
+  CATEGORIES_MANAGE: "categories:manage",
+  APPLICATIONS_READ: "applications:read",
+  APPLICATIONS_WRITE: "applications:write",
+  INTERVIEWS_MANAGE: "interviews:manage",
+  EVALUATIONS_WRITE: "evaluations:write",
+  MATCHING_RUN: "matching:run",
+  AI_ASSISTANT: "ai:assistant",
+  REPORTS_READ: "reports:read",
+  USERS_READ: "users:read",
+  USERS_WRITE: "users:write",
+  ROLES_MANAGE: "roles:manage",
+  DEPARTMENTS_MANAGE: "departments:manage",
+  SETTINGS_MANAGE: "settings:manage",
+  LOGS_READ: "logs:read",
+  AI_SUPERVISE: "ai:supervise",
+} as const;
+
+export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
