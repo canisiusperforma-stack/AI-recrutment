@@ -46,7 +46,7 @@ def _signature_matches(extension: str, data: bytes) -> bool:
     if extension == ".webp":
         return data.startswith(b"RIFF") and data[8:12] == b"WEBP"
     if extension == ".gif":
-        return data.startswith(b"GIF87a") or data.startswith(b"GIF89a")
+        return data.startswith((b"GIF87a", b"GIF89a"))
     if extension == ".mp3":
         return data.startswith(b"ID3") or (len(data) > 2 and data[0] == 0xFF and data[1] in (0xFB, 0xF3, 0xF2, 0xFA))
     if extension == ".wav":

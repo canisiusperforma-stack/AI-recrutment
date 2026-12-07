@@ -1,6 +1,9 @@
 ﻿"""Endpoints /api/v1/auth — inscriptions, connexion, sessions, profil."""
 
+import logging
 import uuid
+
+from bson.errors import InvalidId
 from fastapi import APIRouter, Depends, File, Request, Response, UploadFile
 from fastapi.responses import Response as RawResponse
 
@@ -11,6 +14,7 @@ from ...api.deps import (
 )
 from ...core.config import settings
 from ...core.exceptions import BadRequestError, NotFoundError, UnauthorizedError
+from ...modules.storage.s3_client import store
 from ...schemas.auth import (
     AuthResponse,
     ChangePasswordRequest,
@@ -25,12 +29,12 @@ from ...schemas.auth import (
     UpdateProfileRequest,
     VerifyEmailRequest,
 )
-from ...modules.storage.s3_client import store
 from ...services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 _service = AuthService()
+logger = logging.getLogger(__name__)
 
 ACCESS_COOKIE = "access_token"
 REFRESH_COOKIE = "refresh_token"
@@ -207,11 +211,12 @@ async def upload_avatar(
     ext = ALLOWED_AVATAR_TYPES[content_type]
     key = f"avatars/{user.id}/{uuid.uuid4().hex}{ext}"
     # remove old avatar if any
-    if getattr(user, "avatar_key", None):
+    old_key = getattr(user, "avatar_key", None)
+    if old_key:
         try:
-            await store.delete(user.avatar_key)
-        except Exception:
-            pass
+            await store.delete(old_key)
+        except (OSError, RuntimeError) as exc:
+            logger.warning("avatar_old_delete_failed user_id=%s error=%s", user.id, exc)
     await store.put(key, data, content_type)
 
     base = str(request.base_url).rstrip("/")
@@ -228,11 +233,12 @@ async def upload_avatar(
 )
 async def get_avatar(user_id: str):
     from beanie import PydanticObjectId
+
     from ...models.user import User
 
     try:
         oid = PydanticObjectId(user_id)
-    except Exception:
+    except (InvalidId, TypeError, ValueError):
         raise NotFoundError("Avatar introuvable")
     target = await User.get(oid)
     if target is None or not getattr(target, "avatar_key", None):

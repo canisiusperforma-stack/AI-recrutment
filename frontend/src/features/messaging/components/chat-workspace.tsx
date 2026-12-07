@@ -198,7 +198,7 @@ export function ChatWorkspace() {
     const uploaded: string[] = [];
     for (const file of files) {
       const doc = await messagingService.uploadAttachment(file);
-      uploaded.push((doc as any).id);
+      uploaded.push((doc as { id: string }).id);
     }
     return uploaded;
   };

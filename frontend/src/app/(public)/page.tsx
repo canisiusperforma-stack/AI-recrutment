@@ -79,7 +79,7 @@ export default function HomePage() {
               <span className="block bg-gradient-to-r from-violet-300 via-indigo-300 to-cyan-300 bg-clip-text text-transparent">Postuler plus intelligemment.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-              AI Recruitment réunit offres d'emploi, candidatures, matching IA, messagerie temps réel et appels vidéo dans une expérience moderne, fluide et humaine.
+              AI Recruitment réunit offres d&apos;emploi, candidatures, matching IA, messagerie temps réel et appels vidéo dans une expérience moderne, fluide et humaine.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -297,7 +297,7 @@ export default function HomePage() {
                     <li key={t} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-primary" />{t}</li>
                   ))}
                 </ul>
-                <Link href="/login" className={buttonClasses("outline", "md", "mt-6")}>Accéder à l'espace RH</Link>
+                <Link href="/login" className={buttonClasses("outline", "md", "mt-6")}>Accéder à l&apos;espace RH</Link>
               </div>
             </div>
           </div>

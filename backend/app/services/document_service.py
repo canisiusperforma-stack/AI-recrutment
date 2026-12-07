@@ -88,8 +88,8 @@ class DocumentService:
             )
             if not linked:
                 # Autoriser aussi les pièces jointes de messagerie pour les participants.
-                from ..models.message import Message
                 from ..models.conversation import Conversation
+                from ..models.message import Message
                 msg = await Message.find_one({"attachments.document_id": str(document.id)})
                 if msg is not None:
                     conv = await Conversation.get(msg.conversation_id)

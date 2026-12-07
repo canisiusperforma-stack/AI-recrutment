@@ -324,7 +324,7 @@ export function ProfilePageView() {
             <CardHeader><CardTitle>Compte</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               <div className="flex items-center justify-between rounded-xl bg-surface-muted/60 p-4">
-                <div className="flex items-center gap-3"><Shield className="h-4 w-4 text-primary" /><div><p className="text-sm font-medium">Rôle</p><p className="text-xs text-muted">Défini par l'administration</p></div></div>
+                <div className="flex items-center gap-3"><Shield className="h-4 w-4 text-primary" /><div><p className="text-sm font-medium">Rôle</p><p className="text-xs text-muted">Défini par l&apos;administration</p></div></div>
                 <Badge tone="primary">{user ? ROLE_LABELS[user.role] : "—"}</Badge>
               </div>
               <div className="flex items-center justify-between rounded-xl bg-surface-muted/60 p-4">

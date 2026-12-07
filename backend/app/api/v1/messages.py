@@ -1,17 +1,18 @@
 """Endpoints /api/v1/messages (complément REST à Socket.IO)."""
 
+import uuid
+
 from fastapi import APIRouter, File, UploadFile
 
 from ...api.deps import CurrentUser
-from ...schemas.message import MessageCreate, MessageEdit, MessageOut, ReactionRequest
-from ...services.messaging_service import MessagingService
-from ...services.document_service import DocumentService
-from ...modules.storage.validation import validate_chat_upload
-from ...modules.storage.s3_client import store
-from ...models.document import Document
 from ...core.constants import DocumentType
+from ...models.document import Document
+from ...modules.storage.s3_client import store
+from ...modules.storage.validation import validate_chat_upload
 from ...schemas.document import DocumentOut
-import uuid
+from ...schemas.message import MessageCreate, MessageEdit, MessageOut, ReactionRequest
+from ...services.document_service import DocumentService
+from ...services.messaging_service import MessagingService
 
 router = APIRouter(prefix="/messages", tags=["messages"])
 _service = MessagingService()
